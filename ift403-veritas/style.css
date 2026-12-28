@@ -1,0 +1,100 @@
+/* Base styling & smooth scrollbars */
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: #FDFBF7;
+  color: #2E070D;
+  overflow-x: hidden;
+}
+
+/* Subtle live drift on architectural background */
+.auth-bg-motion {
+  animation: authDrift 26s ease-in-out infinite alternate;
+}
+
+@keyframes authDrift {
+  0% {
+    transform: scale(1.04) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.11) translate(-1.5%, -1%);
+  }
+}
+
+/* Glassmorphism card for Auth View */
+.glass-card {
+  background: rgba(253, 251, 247, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(253, 251, 247, 0.28);
+  box-shadow: 0 25px 50px -12px rgba(20, 3, 6, 0.65);
+}
+
+.glass-input {
+  background: rgba(253, 251, 247, 0.88);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  transition: all 0.2s ease;
+}
+
+.glass-input:focus {
+  background: #FDFBF7;
+  border-color: #C5A059;
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.28);
+  outline: none;
+}
+
+/* Custom scrollbars for code editors */
+.code-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.code-scroll::-webkit-scrollbar-track {
+  background: #23060B;
+  border-radius: 6px;
+}
+
+.code-scroll::-webkit-scrollbar-thumb {
+  background: #6D1A29;
+  border-radius: 6px;
+}
+
+.code-scroll::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}
+
+/* Subtle transitions */
+.view-section {
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: slideIn 0.25s ease-out forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Drag & Drop highlight */
+.drop-active {
+  border-color: #C5A059 !important;
+  background-color: rgba(197, 160, 89, 0.12) !important;
+}
